@@ -1,1 +1,0 @@
-## [Tutorials](https://github.com/chaplinjs/chaplin/wiki/Chaplin-&-TDD-BDD) section.
