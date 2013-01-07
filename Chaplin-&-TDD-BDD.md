@@ -6,8 +6,6 @@ While different set-ups will work as well, one needs to determine what is best f
 
 ## Setting up environments
 
-### Tutorials
-
-#### Chaplin TDD set-up with Buster.js and Travis-CI:
+### Tutorial: Chaplin TDD set-up with Buster.js and Travis-CI:
 - https://github.com/Rendez/chaplin-buster
 
