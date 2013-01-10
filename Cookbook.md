@@ -37,4 +37,4 @@ to the DOM elements in the view with the classes `.name` and `.phone` respective
 This is limited to one-way binding and there isn't much allowance for complicated 
 logic to generate the value, etc.
 
-For a more complete solution, refer to [Backbone.Stickit](http://nytimes.github.com/backbone.stickit/)
+For a more complete solution, refer to [Backbone.Stickit](http://nytimes.github.com/backbone.stickit/).
