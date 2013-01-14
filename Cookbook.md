@@ -1,6 +1,6 @@
 The following are a collection of proven recipes that are too small to warrant an extension or a plugin but are not complete enough or too far out-of-scope to warrant inclusion in the core of Chaplin.
 
-#### Simple (One-way) Data Binding 
+## Simple Data Binding 
 ##### Problem
 Traditionally binding via a micro-template can get messy; especially when if the model has not finished syncing with the server when the view is rendered. Re-rendering the view when the model updates is more of an anti-pattern as there could be a lot of structure that is needlessly re-created.
 
