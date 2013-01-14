@@ -12,3 +12,10 @@ Demonstrating the following concepts centering around the composer:
 > [[Chaplin-&-TDD-BDD]]
 
 Demonstrates using [buster.js](busterjs.org) to provide unit and integration tests. The primary advantage over automated unit testing via mocha and phantomjs is that buster.js can additionally automate [browser testing](http://docs.busterjs.org/en/latest/overview/#browser-testing).
+
+
+#### Demo applications
+
+> [Symfony](https://github.com/symfony/symfony) & chaplin.js demo app
+
+This app is used as a demo for the [Symfony usergroup vienna](http://www.meetup.com/sfugvienna/) to demonstrate a single page app using Symfony as a REST backend and chaplin as the html5 frontend.
