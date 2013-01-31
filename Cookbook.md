@@ -67,7 +67,7 @@ module.exports = class AuthController extends Chaplin.Controller
         mediator.redirectUrl = window.location.pathname
         @redirectToRoute 'auth_login' 
 ```
-This does a couple of things, the biggest thing it does is intercept every action `'.*'` of every controller that will inherit/extend from `AuthController`. Secondly, I'm using the existence of `mediator.user` to check login state.  (Hint: your 'logged in successfully' process would need to set this, of course.) Lastly, if `mediator.users` nulls out, two additional things happen: a) store the location of where I'm trying to get to, and b) redirect to the named route `'auth_login'` as defined by _routes.coffee_ thusly:
+This does a couple of things, the biggest thing it does is intercept every action `'.*'` of every controller that will inherit/extend from `AuthController`. Secondly, I'm using the existence of `mediator.user` to check login state.  (Hint: your 'logged in successfully' process would need to set this, of course.) Lastly, if `mediator.user` nulls out, two additional things happen: a) store the location of where I'm trying to get to, and b) redirect to the named route `'auth_login'` as defined by _routes.coffee_ thusly:
 
 _routes.coffee_
 ```coffeescript
@@ -75,7 +75,7 @@ _routes.coffee_
   match 'login',     controller: 'auth/login',    action: 'login',    name: 'auth_login'
   match 'logout',    controller: 'auth/login',    action: 'logout',   name: 'auth_logout'
 ```
-Next, have every portion of your application that you want secured have its controller extend from `AuthController`.  __Do not have the__ `LoginController` __inherit/extend it though.__  Instead use the vanilla one that doesn't have the `beforeAction` check. And speaking of `LoginController`, let's go ahead and create that.
+Next, have every portion of your application that you want secured have its controller extend from `AuthController`.  __However, do not have the__ `LoginController` __inherit/extend it though.__  Instead for it, use the vanilla one that doesn't have the `beforeAction` check.  And speaking of `LoginController`, let's go ahead and create that now.
 
 It's pretty straight forward from here on out: have your `LoginController` and its related View implement some sort of authentication mechanism. (Security processes are touchy point among developers and/or application requirements vary considerably, thus, I effectively 'punt the ball' and leave implementation details as an exercise to the reader.)  From the _routes.coffee_ file above, you can see mine is in `auth/login`.
 
