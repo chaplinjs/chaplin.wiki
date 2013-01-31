@@ -1,7 +1,7 @@
 The following are a collection of proven recipes that are too small to warrant an extension or a plugin but are not complete enough or too far out-of-scope to warrant inclusion in the core of Chaplin.
 
 * [Simple Data Binding](#simple-data-binding)
-* Securing Your Application
+* [Securing Your Application](#securing-your-application)
 
 ## Simple Data Binding 
 ##### Problem
@@ -81,7 +81,7 @@ It's pretty straight forward from here on out: have your `LoginController` and i
 
 When the user is successfully authenticated, do this:
 
-login-view.coffee
+_login-view.coffee_
 ```
 loginSuccess: (user) =>
   mediator.user = user
