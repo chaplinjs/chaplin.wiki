@@ -2,6 +2,7 @@ The following are a collection of proven recipes that are too small to warrant a
 
 * [Simple Data Binding](#simple-data-binding)
 * [Securing Your Application](#securing-your-application)
+* [Atomic addition to collection](#atomic-addition-to-collection)
 
 ## Simple Data Binding 
 ##### Problem
@@ -93,3 +94,18 @@ loginSuccess: (user) =>
 ```
 
 I hope this helps someone.
+
+
+## Atomic addition to collection
+Adds a collection atomically, i.e. throws no event until all members have been added.
+
+```coffeescript
+addAtomic: (models, options = {}) ->
+  return if models.length is 0
+  options.silent = true
+  direction = if typeof options.at is 'number' then 'pop' else 'shift'
+  clone = _.clone models
+  while model = clone[direction]()
+    @add model, options
+  @trigger 'reset'
+```
