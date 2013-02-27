@@ -3,6 +3,7 @@ The following are a collection of proven recipes that are too small to warrant a
 * [Simple Data Binding](#simple-data-binding)
 * [Securing Your Application](#securing-your-application)
 * [Atomic addition to collection](#atomic-addition-to-collection)
+* [Calculated properties in a Model](#calculated-properties-in-a-model)
 
 ## Simple Data Binding 
 ##### Problem
@@ -109,3 +110,35 @@ addAtomic: (models, options = {}) ->
     @add model, options
   @trigger 'reset'
 ```
+
+## Calculated properties on a Model
+##### Problem
+Property methods added on to a model cannot be referenced on a template.
+
+##### Solution
+Add the following property and method to your **Model** class extending **Chaplin.Model**.
+
+```coffeescript
+# lib/models/model.coffee
+Chaplin = require 'chaplin'
+module.exports = class Model extends Chaplin.Model
+  accessors: null
+  getAttributes: ->
+    data = Chaplin.utils.beget super
+    data[k] = @[k].bind(this) for k in fns if fns = @accessors
+    data
+```
+
+##### Usage
+
+```coffeescript
+# models/user.coffee
+Model = require 'lib/models/model'
+module.exports = class User extends Model
+  accessors: ['fullName']
+  fullName: -> "#{ @get 'firstName' } #{ @get 'lastName' }"
+```
+
+##### Limitations
+This only allows for read-only accessors and the property methods are not cached. There are a number of improvements
+that can be made such as caching properties and updating them on change events and allowing for mutators as well. See <https://github.com/asciidisco/Backbone.Mutators> for a more complete alternative.
