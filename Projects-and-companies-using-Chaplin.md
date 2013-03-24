@@ -2,7 +2,7 @@ The following is a list of companies and projects using Chaplin in production.
 
 Feel free to add your own projects here to the bottom of the list.
 
-Projects with great description and screenshots will be likely featured on the brunch.io homepage.
+Projects with great description and screenshots will be likely featured on the [homepage](http://chaplinjs.org).
 
 <table>
   <tr>
@@ -12,7 +12,7 @@ Projects with great description and screenshots will be likely featured on the b
   </tr>
   <tr>
     <td><a href="https://delicious.com">Delicious</a></td>
-    <td><img src="http://chaplinjs.org/images/screenshots/delicious.png" alt="Delicious" /></td>
+    <td><img src="http://brunch.io/images/screenshots/delicious.png" alt="Delicious" /></td>
     <td>A free service designed to be the best place to save what you love on the web, whether it's a video, picture, product, blog post, article or music. We then help you remember and find it later. It’s using Brunch as application builder and Chaplin as a framework on top of backbone.js.</td>
   </tr>
   <tr>
