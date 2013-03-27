@@ -20,9 +20,4 @@ Projects with great description and screenshots will be likely featured on the [
     <td><img src="http://chaplinjs.org/images/screenshots/moviepilot.png" alt="Moviepilot" /></td>
     <td>A home for upcoming movies, where you can discover and read about the movies that interest and excite you.</td>
   </tr>
-  <tr>
-    <td><a href="https://salon.io">Salon.io</a></td>
-    <td><img src="http://chaplinjs.org/images/screenshots/salon.png" alt="Salon" /></td>
-    <td>Salon.io provides a space where photographers, artists and designers freely arrange their visual art on virtual walls. Salon.io runs on Rails, but does not use much of the traditional stack, as the entire frontend is designed as a single page web app, using Backbone.js and CoffeeScript.</td>
-  </tr>
 </table>
