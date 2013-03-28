@@ -20,4 +20,9 @@ Projects with great description and screenshots will be likely featured on the [
     <td><img src="http://chaplinjs.org/images/screenshots/moviepilot.png" alt="Moviepilot" /></td>
     <td>A home for upcoming movies, where you can discover and read about the movies that interest and excite you.</td>
   </tr>
+  <tr>
+    <td><a href="http://fundcentre.bankofireland.com/">Bank of Ireland Fund Centre by MoneyMate</a></td>
+    <td><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Example_of_templates_for_website.png/640px-Example_of_templates_for_website.png" alt="Fund Centre" /></td>
+    <td>A free service that allows users to check funds daily prices and performance.</td>
+  </tr>
 </table>
