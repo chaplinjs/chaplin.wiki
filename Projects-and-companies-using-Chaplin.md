@@ -25,4 +25,9 @@ Projects with great description and screenshots will be likely featured on the [
     <td><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Example_of_templates_for_website.png/640px-Example_of_templates_for_website.png" alt="Fund Centre" /></td>
     <td>A free service that allows users to check funds daily prices and performance.</td>
   </tr>
+  <tr>
+    <td><a href="http://www.waffle.io">Waffle</a></td>
+    <td></td>
+    <td>Product that makes it easier to show the world what you're working on. It lets you organize your GitHub issues on a board, kanban style</td>
+  </tr>
 </table>
