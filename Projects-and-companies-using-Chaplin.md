@@ -32,7 +32,7 @@ Projects with great description and screenshots will be likely featured on the [
   </tr>
   <tr>
     <td><a href="http://www.dogkr.com">Dogkr</a></td>
-    <td><img src="http://cdn.dogkr.com/static/images/home_shot.jpg" alt="Dogkr" /></td>
-    <td>Dogkr is an online logger to record all your beloved dogs’ life moments, even tiny instants became timeless memories.</td>
+    <td><a href="http://www.dogkr.com"><img src="http://cdn.dogkr.com/static/images/home_shot.jpg" alt="Dogkr" /></a></td>
+    <td><a href="http://www.dogkr.com">Dogkr</a> is an online logger to record all your beloved dogs’ life moments, even tiny instants became timeless memories.</td>
   </tr>
 </table>
