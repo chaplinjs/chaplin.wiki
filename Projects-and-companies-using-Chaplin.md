@@ -30,4 +30,9 @@ Projects with great description and screenshots will be likely featured on the [
     <td></td>
     <td>Product that makes it easier to show the world what you're working on. It lets you organize your GitHub issues on a board, kanban style</td>
   </tr>
+  <tr>
+    <td><a href="http://www.dogkr.com">Dogkr</a></td>
+    <td><img src="http://cdn.dogkr.com/static/images/home_shot.jpg" alt="Dogkr" /></td>
+    <td>Dogkr is an online logger to record all your beloved dogs’ life moments, even tiny instants became timeless memories.</td>
+  </tr>
 </table>
