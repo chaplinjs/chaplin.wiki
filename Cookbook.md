@@ -4,6 +4,8 @@ The following are a collection of proven recipes that are too small to warrant a
 * [Securing Your Application](#securing-your-application)
 * [Atomic addition to collection](#atomic-addition-to-collection)
 * [Calculated properties in a Model](#calculated-properties-in-a-model)
+* [List View and Detail View Interaction](#simple-data-binding)
+
 
 ## Simple Data Binding 
 ##### Problem
@@ -142,3 +144,33 @@ module.exports = class User extends Model
 ##### Limitations
 This only allows for read-only accessors and the property methods are not cached. There are a number of improvements
 that can be made such as caching properties and updating them on change events and allowing for mutators as well. See <https://github.com/asciidisco/Backbone.Mutators> for a more complete alternative.
+
+
+## List View and Detail View Interaction
+##### Problem
+How to present a DetailView from CollectionView without asking the server for the item
+##### Solution
+Load the collection in the controller beforeAction as a compose item. This way it persists when the action change from list to show
+
+```coffee
+# was
+list: ->
+  @collection = new Collection
+  @collection.fetch()
+show: (params) ->
+  @model = new Model id:params.id
+  @view = new DetailsView model: @model 
+  @model.fetch()
+
+# now, moved @collection as a compose 
+beforeAction: ->
+  @compose 'collection', ->
+    @item = new Collection
+    @item.fetch()
+
+list: ->
+  @view = new CollectionView collection: @compose('collection')
+
+show: (params) ->
+  @view = new DetailsView model: @compose('collection').get(params.id)
+```
