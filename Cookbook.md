@@ -5,7 +5,7 @@ The following are a collection of proven recipes that are too small to warrant a
 * [Atomic addition to collection](#atomic-addition-to-collection)
 * [Calculated properties in a Model](#calculated-properties-in-a-model)
 * [List View and Detail View Interaction](#simple-data-binding)
-* [
+* [Compositions for Performance and Profit](#compositions-for-performance-and-profit)
 
 
 ## Simple Data Binding 
