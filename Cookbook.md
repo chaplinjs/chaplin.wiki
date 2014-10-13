@@ -5,6 +5,7 @@ The following are a collection of proven recipes that are too small to warrant a
 * [Atomic addition to collection](#atomic-addition-to-collection)
 * [Calculated properties in a Model](#calculated-properties-in-a-model)
 * [List View and Detail View Interaction](#simple-data-binding)
+* [
 
 
 ## Simple Data Binding 
@@ -165,12 +166,54 @@ show: (params) ->
 # now, moved @collection as a compose 
 beforeAction: ->
   @compose 'collection', ->
-    @item = new Collection
-    @item.fetch()
+    reuse: ->
+      @item = new Collection
+      @item.fetch()
 
 list: ->
   @view = new CollectionView collection: @compose('collection')
 
 show: (params) ->
   @view = new DetailsView model: @compose('collection').get(params.id)
+```
+
+## Compositions for Performance and Profit
+
+How to use [`Chaplin.Composer`](http://docs.chaplinjs.org/chaplin.composer.html) to achieve memory-safe reuse of synchronized collections and models within a `Chaplin.Controller`.
+
+### Use case
+Provide a two-column layout backed by data from the same asynchronous collection, one column showing the data from the entire collection and the other a detail view of a single model in the collection.
+
+### Problem statement
+In theory, this sounds pretty simple. Use the promise pattern or wait for a sync event on the `collection`, and then hydrate each of the views - one with the collection data and the other with a model from the collection. But if not done carefully the above can quickly lead to memory leakage, layout thrashing and redundant calls to the server.
+
+### The solution
+`Chaplin.Composer` to the rescue! Let the example below serve as a guide for creating layouts of the kind indicated without worry of layout thrashing or memory leaks or unexpected object disposal.
+
+``` coffee
+module.exports = class ShopController extends Controller
+ 
+  # Compose the reusable item in the controller `beforeAction`
+  beforeAction: (params, route) ->
+    super
+    @compose 'departments',
+      compose: ->
+        @item = new Departments # note use of the identifier name `item`
+        @item.fetch()
+
+  departments: (params) ->
+    # Compose the two-column layout, and attach it to the `main` region
+    @compose 'layout', SidebarLayoutView, {region: 'main'}
+
+    # Compose the sidebar so it does not get reloaded unexpectedly
+    @compose 'sidebar',
+      compose: =>
+        collection = @compose 'departments' # call controller's compose method; keep var local
+        new SidebarView {collection, region: 'sidebar'} # instantiate and hydrate sidebar view
+
+    name = if params.id then Chaplin.utils.upcase params.id else 'Accessories'
+    model = @compose('departments').findWhere {name} # note the local var assignment
+
+    @view = new DepartmentsPageView {model, region: 'page'}
+    @adjustTitle "Shop #{model?.get('name') || 'Departments'}"
 ```
