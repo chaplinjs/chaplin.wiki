@@ -207,7 +207,7 @@ module.exports = class ShopController extends Controller
 
     # Compose the sidebar so it does not get reloaded unexpectedly
     @compose 'sidebar',
-      compose: =>
+      reuse: =>
         collection = @compose 'departments' # call controller's compose method; keep var local
         new SidebarView {collection, region: 'sidebar'} # instantiate and hydrate sidebar view
 
