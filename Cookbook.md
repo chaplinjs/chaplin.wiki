@@ -13,7 +13,7 @@ The following are a collection of proven recipes that are too small to warrant a
 Traditionally binding via a micro-template can get messy; especially if the model has not finished syncing with the server when the view is rendered. Re-rendering the view when the model updates is more of an anti-pattern as there could be a lot of structure that is needlessly re-created.
 
 ##### Solution
-Add the follow method to your base class that extends `Chaplin.View` and is extended by your Views.
+Add the following method to your base class that extends `Chaplin.View` and is extended by your Views.
 
 ```coffee
 pass: (selector, attribute) ->
